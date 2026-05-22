@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>food</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg,#ff9a9e,#fad0c4,#fad0c4);
+            overflow-x: hidden;
+        }
+
+        body::before{
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+            animation: move 6s infinite alternate;
+        }
+
+        body::after{
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            bottom: -100px;
+            right: -100px;
+            animation: move2 7s infinite alternate;
+        }
+
+        @keyframes move{
+            from{
+                transform: translateY(0px);
+            }
+            to{
+                transform: translateY(60px);
+            }
+        }
+
+        @keyframes move2{
+            from{
+                transform: translateX(0px);
+            }
+            to{
+                transform: translateX(-60px);
+            }
+        }
+
+        .main{
+            width: 90%;
+            max-width: 700px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+            animation: fade 1s ease;
+        }
+
+        @keyframes fade{
+            from{
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to{
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        input{
+            width: 100%;
+            padding: 15px;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        input:focus{
+            transform: scale(1.03);
+            box-shadow: 0px 0px 15px #ff4d6d;
+        }
+
+        button{
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: #ff4d6d;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            transform: translateY(-5px);
+            background: #e63956;
+            box-shadow: 0px 10px 20px rgba(0,0,0,0.3);
+        }
+
+        table{
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+            animation: slide 1s ease;
+        }
+
+        @keyframes slide{
+            from{
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to{
+                opacity: 1;
+                transform: translateY(0px);
+            }
+        }
+
+        td{
+            padding: 15px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 10px;
+            line-height: 30px;
+            color: #333;
+            font-size: 16px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="main">
+
+        <div>
+            <input type="text" placeholder="search.." id="search"/>
+        </div>
+
+        <div>
+            <br>
+            <button onclick="food()">search</button>
+        </div>
+
+        <div id="vals"></div>
+
+    </div>
+
+</body>
+
+<script>
+
+    function food(){
+
+        let search = document.getElementById("search").value
+
+        fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${search}`)
+
+        .then(res=>res.json())
+
+        .then(data=>{
+
+            document.getElementById("vals").innerHTML=""
+
+            let a=document.createElement("table")
+
+            let z=data.meals[0].strInstructions
+
+            z=z.split('.')
+
+            a.innerHTML=`<tr><td>${z.join(". <br><br>")}</td></tr>`
+
+            document.getElementById("vals").appendChild(a)
+
+        })
+
+    }
+
+</script>
+
+</html>
